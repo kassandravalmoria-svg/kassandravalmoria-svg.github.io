@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kassandra Mae Valmoria | BSIT Portfolio</title>
+<meta name="description" content="Digital portfolio of Kassandra Mae Valmoria, BSIT student at New Era University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2A0712; --ink:#FFF0F3; --muted:#F0CDD5; --ios-blue:#FF9DB3;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",'Inter','Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--font);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ios-blue);outline-offset:3px}
+
+/* wallpaper: vivid blobs so the glass has something to bend */
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.75;z-index:-1;pointer-events:none}
+.o1{width:32rem;height:32rem;background:#9B1B3F;top:-9rem;left:-7rem}
+.o2{width:28rem;height:28rem;background:#7A1230;top:22%;right:-9rem}
+.o3{width:30rem;height:30rem;background:#5C0C24;bottom:-10rem;left:15%}
+.o4{width:20rem;height:20rem;background:#A32249;top:55%;left:-6rem}
+
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.5rem}
+
+/* iOS-style liquid glass */
+.glass{
+  position:relative;display:inline-block;color:var(--ink);text-decoration:none;font-weight:600;
+  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(22px) saturate(200%) brightness(1.06);
+  backdrop-filter:blur(22px) saturate(200%) brightness(1.06);
+  border-radius:999px;
+  box-shadow:
+    inset 1.5px 1.5px 1px rgba(255,255,255,.55),    /* bright top-left rim */
+    inset -1.5px -1.5px 1px rgba(255,255,255,.25),  /* soft bottom-right rim */
+    inset 0 0 18px rgba(255,255,255,.1),           /* glow inside the edge */
+    0 1px 2px rgba(0,0,0,.2),
+    0 14px 32px rgba(0,0,0,.35);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background .3s;
+}
+.glass:hover{transform:scale(1.05);box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.8),inset -1.5px -1.5px 1px rgba(255,255,255,.4),inset 0 0 22px rgba(255,255,255,.18),0 18px 38px rgba(0,0,0,.45)}
+.glass:active{transform:scale(.95)}
+.glass.primary{
+  color:#fff;
+  background:linear-gradient(145deg,rgba(195,42,84,.96),rgba(140,20,56,.88));
+  box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.75),inset -1.5px -1.5px 1px rgba(255,255,255,.3),inset 0 0 16px rgba(255,255,255,.22),0 14px 30px rgba(0,0,0,.4);
+}
+.btn{padding:.9rem 1.8rem;margin:0 .6rem .8rem 0}
+
+/* floating nav, like the iOS tab bar */
+header{position:sticky;top:0;z-index:10;padding:1rem 0}
+.bar{display:flex;width:100%;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem .55rem .5rem 1.5rem}
+.logo{font-weight:700;font-size:1.05rem;text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:.2rem}
+nav a{padding:.5rem 1.05rem;border-radius:999px;text-decoration:none;font-weight:500;font-size:.98rem;transition:background .25s}
+nav a:hover{background:rgba(255,255,255,.14)}
+
+/* hero */
+.hero{padding:4.5rem 0 6rem}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:center}
+h1{font-weight:800;font-size:clamp(2.5rem,6.4vw,4.8rem);line-height:1.03;letter-spacing:-.04em}
+.hero p{max-width:33rem;margin:1.4rem 0 2rem;font-size:1.2rem;color:var(--muted)}
+
+/* widget card, like an iOS home screen widget */
+.profile{justify-self:center;width:16.5rem;padding:1.5rem;border-radius:2.2rem;display:block;font-weight:400}
+.profile .avatar{display:block;width:5.5rem;height:5.5rem;border-radius:50%;object-fit:cover;object-position:center 30%;margin-bottom:1rem;border:2px solid rgba(255,255,255,.55);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.profile b{display:block;font-weight:700;font-size:1.2rem;line-height:1.25;letter-spacing:-.02em}
+.profile span{font-size:.95rem;color:var(--muted)}
+.profile .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.profile .tags i{font-style:normal;font-size:.85rem;font-weight:500;padding:.25rem .75rem;border-radius:999px;background:rgba(255,255,255,.14)}
+
+/* sections */
+section{padding:4.5rem 0}
+h2{font-weight:800;font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.12;letter-spacing:-.035em;margin-bottom:1.5rem}
+.about .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem}
+.about p{color:var(--muted)}
+.about p+p{margin-top:1rem}
+
+.project{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center;margin-bottom:4.5rem}
+.project:nth-of-type(even){grid-template-columns:1fr 1.25fr}
+.project:nth-of-type(even) .shot{order:2}
+.shot{border-radius:2rem;overflow:hidden;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.shot img{display:block;width:100%;height:auto;min-height:11rem}
+.project h3{font-weight:700;font-size:1.65rem;line-height:1.25;letter-spacing:-.03em;margin-bottom:.6rem}
+.project p{margin-bottom:1.3rem;color:var(--muted)}
+
+.project .tools{font-weight:600;color:var(--ink);font-size:.95rem;margin-bottom:1.3rem}
+.project.noshot,.project.noshot:nth-of-type(even){grid-template-columns:1fr;margin-bottom:3rem}
+.more{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;align-items:start}
+.more figure{border-radius:1.4rem;overflow:hidden;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.more img{display:block;width:100%;height:auto}
+.more figcaption{padding:.55rem .9rem .7rem;font-size:.9rem;font-weight:500;color:var(--muted)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.9rem}
+.chips li{font-weight:700;font-size:1.1rem;padding:.8rem 1.7rem;letter-spacing:-.01em}
+
+.contact .mail{font-weight:700;font-size:clamp(1.05rem,3.4vw,1.6rem);padding:1.1rem 2.1rem;margin:.6rem 0 1.2rem;word-break:break-all;letter-spacing:-.02em}
+.contact p a{font-weight:500}
+footer{padding:2.5rem 0;color:var(--muted);font-size:.95rem}
+
+/* phone: nav becomes a floating bar at the bottom, like iOS */
+@media (max-width:48rem){
+  .hero .wrap,.about .wrap,.project,.project:nth-of-type(even){grid-template-columns:1fr}
+  .project:nth-of-type(even) .shot{order:0}
+  .hero{padding-top:2rem}
+  body{padding-bottom:6rem}
+  header{position:fixed;top:auto;bottom:0;left:0;right:0;padding:0 .8rem calc(.8rem + env(safe-area-inset-bottom,0px))}
+  header .wrap{padding:0}
+  .bar{justify-content:center;padding:.45rem}
+  .logo{display:none}
+  nav{width:100%;justify-content:space-between}
+  nav a{padding:.55rem .7rem;font-size:.9rem}
+}
+</style>
+</head>
+<body id="top">
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
+
+<header>
+  <div class="wrap">
+    <div class="glass bar">
+      <a class="logo" href="#top">kassandra.dev</a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Hi, I'm Kassandra Mae D. Valmoria</h1>
+        <p>BSIT student at New Era University, learning to turn ideas into working software with Flutter, Dart, HTML, and CSS.</p>
+        <a class="glass primary btn" href="#projects">See my projects</a>
+        <a class="glass btn" href="#contact">Contact me</a>
+      </div>
+      <div class="glass profile" aria-hidden="true">
+        <img class="avatar" src="images/kass.jpg" alt="Photo of Kassandra Mae Valmoria">
+        <b>Kassandra Mae</b>
+        <span>New Era University &middot; BSIT</span>
+        <div class="tags"><i>Flutter</i><i>Dart</i><i>HTML</i><i>CSS</i></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <div>
+        <p>I'm Kassandra Mae Valmoria, a Bachelor of Science in Information Technology student at New Era University.</p>
+        <p>I enjoy building simple tools that solve everyday problems, like logging library visitors and keeping track of deadlines. I use Flutter and Dart for apps, and HTML and CSS for websites. I'm still learning something new with every project.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+
+      <article class="project noshot">
+        <div>
+          <h3>NEU Library Log</h3>
+          <p>A web-based library visitor logging system for New Era University, with Google sign-in, real-time visitor tracking, and PDF report generation.</p>
+          <p class="tools">Tools: JavaScript</p>
+          <a class="glass primary btn" href="https://github.com/kassandravalmoria-svg/neu-log">View on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot"><img src="images/deadlinedock-home.jpg" alt="DeadlineDock home screen showing 3 pending tasks and a progress bar"></div>
+        <div>
+          <h3>DeadlineDock</h3>
+          <p>A task and deadline tracker for students. It shows what's due soon, tracks the day's progress, and has a calendar, notes, and a built-in focus timer. Tasks move from Docked to Sailing as you work on them.</p>
+          <p class="tools">Tools: Flutter, Dart &middot; Built with Meibelle Ravago</p>
+        </div>
+        <div class="more">
+          <figure><img src="images/deadlinedock-progress.jpg" alt="DeadlineDock home screen after one task is done, showing 33% progress" loading="lazy"><figcaption>Progress tracking</figcaption></figure>
+          <figure><img src="images/deadlinedock-timer.jpg" alt="DeadlineDock focus timer set to 25 minutes" loading="lazy"><figcaption>Focus timer</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot"><img src="images/utilities-fake-data.jpg" alt="Utilities Toolkit Fake Data Generator with selectable fields and a table of generated records"></div>
+        <div>
+          <h3>Utilities Toolkit</h3>
+          <p>A Python desktop app with a login and sign-up system and three tools: a fake data generator that exports to CSV, a URL shortener that counts clicks, and an SMS and email sender with a test mode.</p>
+          <p class="tools">Tools: Python &middot; Built with Meibelle Ravago</p>
+        </div>
+        <div class="more">
+          <figure><img src="images/utilities-login.jpg" alt="Utilities Toolkit login screen" loading="lazy"><figcaption>Login</figcaption></figure>
+          <figure><img src="images/utilities-url-shortener.jpg" alt="URL Shortener showing a short link, original URL, clicks and date" loading="lazy"><figcaption>URL Shortener</figcaption></figure>
+          <figure><img src="images/utilities-sms.jpg" alt="SMS and Messaging form with type, phone number, subject and message fields" loading="lazy"><figcaption>SMS &amp; Messaging</figcaption></figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <ul class="chips">
+        <li class="glass">Flutter</li><li class="glass">Dart</li><li class="glass">JavaScript</li><li class="glass">HTML</li><li class="glass">CSS</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Want to work together or just say hi? Send me an email.</p>
+      <a class="glass primary mail" href="mailto:kassandra.valmoria@neu.edu.ph">kassandra.valmoria@neu.edu.ph</a>
+      <p><a href="https://github.com/kassandravalmoria-svg">github.com/kassandravalmoria-svg</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Kassandra Mae Valmoria</div>
+</footer>
+
+</body>
+</html>
